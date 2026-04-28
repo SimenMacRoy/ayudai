@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>{{ title }}</title>
+  <style>
+    @page { size: A4; margin: 24mm 18mm; }
+    body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; color: #1f2937; font-size: 11pt; }
+    h1 { font-size: 22pt; margin: 0 0 4pt 0; color: #111827; }
+    h2 { font-size: 13pt; margin: 18pt 0 6pt 0; color: #111827; border-bottom: 1px solid #e5e7eb; padding-bottom: 2pt; }
+    .meta { color: #6b7280; font-size: 9pt; margin-bottom: 18pt; }
+    .headline { background: #f2f8f8; padding: 10pt 12pt; border-left: 3pt solid #006666; font-size: 12pt; }
+    ul { margin: 4pt 0 8pt 14pt; }
+    li { margin-bottom: 3pt; }
+    table { border-collapse: collapse; width: 100%; margin-top: 6pt; font-size: 10pt; }
+    th, td { border: 1px solid #e5e7eb; padding: 4pt 6pt; text-align: left; }
+    th { background: #f9fafb; }
+    .actions { margin-top: 8pt; }
+    .action { padding: 8pt 10pt; margin-bottom: 6pt; border-left: 3pt solid #9ca3af; background: #fafafa; }
+    .action.critical { border-left-color: #b91c1c; background: #fef2f2; }
+    .action.warning  { border-left-color: #b45309; background: #fffbeb; }
+    .action.good     { border-left-color: #006666; background: #f2f8f8; }
+    .action.info     { border-left-color: #6b7280; background: #fafafa; }
+    .action .title { font-weight: 600; }
+    .action .why { color: #4b5563; font-size: 9pt; margin-top: 2pt; }
+    .action .sug { color: #111827; font-size: 9pt; margin-top: 3pt; font-style: italic; }
+    .badge { display: inline-block; font-size: 8pt; text-transform: uppercase; letter-spacing: 0.05em; padding: 1pt 6pt; border-radius: 8pt; margin-right: 6pt; vertical-align: middle; }
+    .badge.critical { background: #b91c1c; color: white; }
+    .badge.warning  { background: #b45309; color: white; }
+    .badge.good     { background: #006666; color: white; }
+    .badge.info     { background: #e5e7eb; color: #374151; }
+    .disclaimer { margin-top: 24pt; font-size: 8pt; color: #6b7280; font-style: italic; }
+  </style>
+</head>
+<body>
+  <h1>{{ title }}</h1>
+  <div class="meta">Dataset: <b>{{ dataset_name }}</b> · Generated: {{ generated_at }}</div>
+
+  <div class="headline">{{ summary.headline }}</div>
+
+  {% if summary.actions %}
+    <h2>À retenir / À agir</h2>
+    <div class="actions">
+      {% for a in summary.actions %}
+        <div class="action {{ a.severity }}">
+          <span class="badge {{ a.severity }}">{{ a.severity }}</span>
+          <span class="title">{{ a.title }}</span>
+          <div class="why"><b>Pourquoi&nbsp;?</b> {{ a.why }}</div>
+          {% if a.suggested %}<div class="sug">→ {{ a.suggested }}</div>{% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <h2>Key points</h2>
+  <ul>{% for p in summary.key_points %}<li>{{ p }}</li>{% endfor %}</ul>
+
+  {% if summary.risks %}
+    <h2>Risks</h2>
+    <ul>{% for r in summary.risks %}<li>{{ r }}</li>{% endfor %}</ul>
+  {% endif %}
+
+  {% if summary.recommendations %}
+    <h2>Recommendations</h2>
+    <ul>{% for r in summary.recommendations %}<li>{{ r }}</li>{% endfor %}</ul>
+  {% endif %}
+
+  <h2>Dataset overview</h2>
+  <table>
+    <tr><th>Rows</th><td>{{ metrics.row_count }}</td><th>Columns</th><td>{{ metrics.column_count }}</td></tr>
+  </table>
+
+  {% if metrics.numeric_summary %}
+    <h2>Numeric metrics</h2>
+    <table>
+      <tr><th>Column</th><th>Min</th><th>Max</th><th>Mean</th><th>Median</th><th>Sum</th></tr>
+      {% for col, s in metrics.numeric_summary.items() %}
+        <tr>
+          <td>{{ col }}</td>
+          <td>{{ "%.2f"|format(s.min) }}</td>
+          <td>{{ "%.2f"|format(s.max) }}</td>
+          <td>{{ "%.2f"|format(s.mean) }}</td>
+          <td>{{ "%.2f"|format(s.median) }}</td>
+          <td>{{ "%.2f"|format(s.sum) }}</td>
+        </tr>
+      {% endfor %}
+    </table>
+  {% endif %}
+
+  {% if metrics.top_categories %}
+    <h2>Top categories</h2>
+    {% for col, items in metrics.top_categories.items() %}
+      <p><b>{{ col }}</b></p>
+      <ul>{% for it in items %}<li>{{ it.value }} — {{ it.count }}</li>{% endfor %}</ul>
+    {% endfor %}
+  {% endif %}
+
+  <p class="disclaimer">
+    AI-assisted summary. Verify before sharing externally. Numbers above are computed
+    deterministically from the source file.
+  </p>
+</body>
+</html>

@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.env
+*.sqlite3
+
+# Node
+node_modules/
+.next/
+out/
+npm-debug.log*
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/
+
+# Storage
+backend/storage/
+*.log
+
+# AyudAI dev artifacts
+backend/ayudai_dev.db
+backend/ayudai_dev.db-journal
+backend.log
+backend.err.log
+frontend.log
+frontend.err.log

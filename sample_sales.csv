@@ -1,0 +1,11 @@
+region,product,units_sold,revenue,date
+North,Widget,120,2400,2026-01-05
+South,Widget,80,1600,2026-01-12
+North,Gadget,50,3500,2026-01-18
+West,Widget,200,4000,2026-02-02
+South,Gadget,30,2100,2026-02-15
+North,Widget,150,3000,2026-03-01
+East,Gadget,90,6300,2026-03-10
+West,Gadget,40,2800,2026-03-22
+North,Widget,170,3400,2026-04-04
+South,Widget,110,2200,2026-04-18
